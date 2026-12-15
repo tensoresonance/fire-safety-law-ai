@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CASE-HK-CAP572-RETROFIT",
+    "jurisdiction": "HK",
+    "title": "Hong Kong Pre-1987 Composite Buildings Upgrading under Cap. 572 & 2024 Amendment",
+    "case_type": "Retrospective Compliance & Statutory Enforcement",
+    "year": 2024,
+    "building_type": "Pre-1987 Composite / Domestic Buildings (Three-Nil Buildings)",
+    "topic": "FSI",
+    "linked_clauses": ["HK-FSD-COP-2022-VS-1994"],
+    "summary": "Following fatal fires in older composite buildings, Hong Kong passed the Fire Safety (Buildings) (Amendment) Bill 2024 empowering authorities to carry out default fire safety improvement works for non-compliant owners while FSD offers improvised hose reel facilitation measures.",
+    "applicability_boundary": "Applies specifically to pre-1987 composite and domestic buildings in Hong Kong governed by Cap. 572. Not applicable to post-1987 new developments, which must meet full current BD FS Code 2011 (2024 Ed.) and FSD CoP 2022.",
+    "verbatim_citation": "The Fire Safety (Buildings) (Amendment) Bill 2024 aims to bring pre-1987 composite and domestic buildings up to current fire protection standards by empowering enforcement authorities to carry out fire safety improvement works for owners who fail to comply with fire safety directions.",
+    "source_url": "https://hongkong.dentons.com/en/insights/articles/2024/december/18/the-fire-safety-buildings-amendment-bill-2024-modernising-building-safety-standards-in-hong-kong"
+  },
+  {
+    "id": "CASE-CN-HIGHRISE-FACADE",
+    "jurisdiction": "CN",
+    "title": "Mainland China High-Rise External Wall Insulation & Egress Enforcement",
+    "case_type": "Regulatory Evolution & Incident Lessons",
+    "year": 2023,
+    "building_type": "High-Rise Residential & Commercial",
+    "topic": "FRC",
+    "linked_clauses": ["CN-GB55037-2022-GENERAL"],
+    "summary": "Historical high-rise facade fires in Mainland China accelerated the shift toward non-combustible (Class A) external insulation requirements and full-text mandatory enforcement under GB 55037-2022.",
+    "applicability_boundary": "Applies to Mainland China projects subject to PRC national mandatory codes. Cross-border engineers must not directly substitute PRC GB fire resistance ratings for Hong Kong BS/EN test standards without authority acceptance.",
+    "verbatim_citation": "GB 55037-2022 consolidates mandatory fire protection requirements across building design, external wall fire spread control, and evacuation systems.",
+    "source_url": "https://www.mohurd.gov.hk/"
+  },
+  {
+    "id": "CASE-INTL-UK-GRENFELL",
+    "jurisdiction": "INTL",
+    "title": "UK Post-Grenfell Regulatory Reform & Building Safety Act 2022",
+    "case_type": "Incident Investigation & Statutory Reform",
+    "year": 2022,
+    "building_type": "Higher-Risk Residential Buildings (18m+ / 7+ Storeys)",
+    "topic": "FRC",
+    "linked_clauses": ["INTL-UK-BS9999-2017"],
+    "summary": "The 2017 Grenfell Tower fire led to sweeping UK reforms including the ban on combustible cladding on relevant residential buildings, the Golden Thread of building information, and the Building Safety Act 2022.",
+    "applicability_boundary": "Directly governs England/UK higher-risk buildings. While internationally influential for facade combustibility and fire safety management, specific statutory gateways and accountable-person duties are UK-specific.",
+    "verbatim_citation": "The Building Safety Act 2022 establishes a new regulatory regime for higher-risk buildings, emphasizing clear accountability, competence, and a golden thread of safety information.",
+    "source_url": "https://www.legislation.gov.uk/ukpga/2022/30/contents"
+  }
+]

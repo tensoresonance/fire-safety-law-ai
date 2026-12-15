@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fire Safety Law AI Agent — Educational Preliminary Retrieval Aid</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="disclaimer-banner" role="alert">
+    <strong>Educational &amp; Public Knowledge Sharing Only:</strong> This platform is a <em>preliminary retrieval aid</em> for fire safety education. It does <strong>not</strong> constitute legal advice or professional fire engineering advice. Always consult a qualified statutory professional (e.g., Authorized Person [AP], Registered Structural Engineer [RSE], or Registered Fire Engineer [RFE]) for building compliance and life-safety decisions.
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Fire Safety Law AI Agent</h1>
+      <p class="subtitle">Cross-Jurisdiction Preliminary Retrieval Aid &bull; Pre-/Post-Amendment Comparison &bull; Verified Citations &amp; Case Studies</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Guided Clarification Panel -->
+    <section class="card" aria-labelledby="clarification-heading">
+      <h2 id="clarification-heading">1. Guided Clarification (Building &amp; Jurisdiction Context)</h2>
+      <p class="helper-text">Specify context before searching so the system applies the correct statutory version (including historical codes for older or redeveloped buildings).</p>
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="jurisdiction">Jurisdiction</label>
+          <select id="jurisdiction">
+            <option value="ALL">All Jurisdictions (HK / Mainland China / International)</option>
+            <option value="HK">Hong Kong (BD / FSD)</option>
+            <option value="CN">Mainland China (GB Mandatory Codes)</option>
+            <option value="INTL">International (UK / BS / NFPA)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="era">Building Era / Project Type</label>
+          <select id="era">
+            <option value="ALL">All Eras (Show Pre- &amp; Post-Amendment)</option>
+            <option value="PRE_1987">Pre-1987 Existing / Retrospective (e.g. Cap. 572)</option>
+            <option value="1987_2011">1987–2011 Existing / Alteration &amp; Addition</option>
+            <option value="POST_2011">Post-2011 New Build / Current Edition</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="topic">Fire Engineering Topic</label>
+          <select id="topic">
+            <option value="ALL">All Topics</option>
+            <option value="MOE">Means of Escape (MOE)</option>
+            <option value="FSI">Fire Service Installations (FSI / Sprinklers)</option>
+            <option value="FRC">Fire Resisting Construction / Facade</option>
+            <option value="PBFC">Fire Engineering Approach (PBFC / FSAR)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="queryInput" placeholder="Ask in plain English, e.g. 'smoke layer height for fire engineering approach' or 'pre-1987 composite building sprinkler'..." />
+        <button id="searchBtn" class="btn-primary">Search &amp; Analyze</button>
+      </div>
+      <div id="clarificationPrompt" class="clarification-box hidden"></div>
+    </section>
+
+    <!-- Optional BYOK AI Synthesis -->
+    <section class="card byok-card">
+      <details>
+        <summary><strong>Optional: Enable AI Natural Language Synthesis (BYOK — Browser Only)</strong></summary>
+        <p class="helper-text">For GitHub Pages security, no API key is stored on any server. You may optionally enter an OpenAI-compatible API key in your browser session to synthesize the retrieved verified clauses using a strict <em>Cite-or-Abstain</em> prompt.</p>
+        <div class="byok-grid">
+          <input type="password" id="apiKeyInput" placeholder="OpenAI API Key (sk-...)" />
+          <input type="text" id="apiBaseInput" value="https://api.openai.com/v1/chat/completions" placeholder="API Endpoint" />
+          <input type="text" id="modelInput" value="gpt-4o-mini" placeholder="Model name" />
+        </div>
+      </details>
+      <div id="aiResponseBox" class="ai-box hidden"></div>
+    </section>
+
+    <!-- Statutory Results with Pre/Post Amendment Diff -->
+    <section class="results-section">
+      <h2>2. Matched Statutory Clauses &amp; Amendment Comparison</h2>
+      <div id="codeResults" class="results-grid"></div>
+    </section>
+
+    <!-- Matched Case Studies -->
+    <section class="results-section">
+      <h2>3. Matched Case Studies (HK, Mainland China &amp; International)</h2>
+      <div id="caseResults" class="results-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Disclaimer:</strong> All statutory excerpts and case summaries are provided strictly for educational reference. Always verify against the latest official government gazettes and consult a statutory professional.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

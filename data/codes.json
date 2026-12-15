@@ -1,0 +1,120 @@
+[
+  {
+    "id": "HK-BD-FS2011-2024-FEA",
+    "jurisdiction": "HK",
+    "code_name": "Code of Practice for Fire Safety in Buildings 2011 (2024 Edition)",
+    "authority": "Buildings Department, HKSAR",
+    "clause_id": "Part G / Fire Engineering Approach & Bounding Conditions",
+    "topic": "PBFC",
+    "applicable_eras": ["POST_2011", "1987_2011"],
+    "effective_year": 2024,
+    "status": "Current",
+    "summary": "Allows Fire Engineering Approach (Performance-Based Design) as an alternative to prescriptive Deemed-to-Comply provisions, requiring FSAR approval and Bounding Conditions in the Fire Safety Management Plan and DMC.",
+    "pre_amendment": {
+      "version": "1996 MOE / FRC Codes & 2004 MOA Code (Obsolete)",
+      "requirement": "Separate prescriptive codes (MOE 1996, FRC 1996, MOA 2004) without a unified consolidated Fire Engineering Approach framework."
+    },
+    "post_amendment": {
+      "version": "FS Code 2011 (2024 Edition, Sep 2024 Revision)",
+      "requirement": "Consolidates MOE, FRC, and MOA; adopts 2m as the acceptable smoke layer height unless otherwise justified by the Authorized Person; mandates Bounding Conditions and final FSAR in the Fire Safety Management Plan and Deed of Mutual Covenant (DMC)."
+    },
+    "table_data": {
+      "headers": ["Parameter", "Prescriptive (Deemed-to-Comply)", "Fire Engineering Approach (PBFC)"],
+      "rows": [
+        ["Applicable Parts", "Parts B to E", "Part G (Alternative Approach)"],
+        ["Smoke Layer Height", "Prescriptive ventilation / compartmentation", "2m acceptable smoke layer height unless justified by AP"],
+        ["Management Requirement", "Standard statutory maintenance", "FSAR + Bounding Conditions in FSMP & DMC"]
+      ]
+    },
+    "verbatim_quote": "Where fire engineering approach is adopted for fire safety design of a building, the authorized person should ensure that the Bounding Conditions (to be included as part of the general building plans) and a copy of the final FSAR adopted are included in the fire safety management plan. 2m should be adopted as the acceptable smoke layer height unless otherwise justified by the authorized person.",
+    "source_url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/fs_code2011.pdf"
+  },
+  {
+    "id": "HK-FSD-COP-2022-VS-1994",
+    "jurisdiction": "HK",
+    "code_name": "Codes of Practice for Minimum Fire Service Installations and Equipment",
+    "authority": "Fire Services Department, HKSAR",
+    "clause_id": "2022 Revision (13th Version) vs. March 1994 Revision (Cap. 502 / Cap. 572)",
+    "topic": "FSI",
+    "applicable_eras": ["PRE_1987", "1987_2011", "POST_2011"],
+    "effective_year": 2022,
+    "status": "Dual-Active (Era-Dependent)",
+    "summary": "New buildings follow the September 2022 (13th Version) CoP, whereas pre-1987 composite and domestic buildings upgrading under Cap. 572 or Cap. 502 still reference the March 1994 revision alongside FSD facilitation measures.",
+    "pre_amendment": {
+      "version": "March 1994 Revision (Still active for Cap. 502 & Cap. 572)",
+      "requirement": "Applies to the provision of or improvement on fire service installations and equipment required under Fire Safety (Commercial Premises) Ordinance (Cap. 502) and Fire Safety (Buildings) Ordinance (Cap. 572)."
+    },
+    "post_amendment": {
+      "version": "September 2022 Revision (13th Version) + FSD Circular 4/2023",
+      "requirement": "Current edition for new developments; for Cap. 572 older buildings with spatial/structural constraints, FSD introduced facilitation measures such as improvised hose reel systems (direct pumping) and fresh water supply incorporation."
+    },
+    "table_data": {
+      "headers": ["Building Category", "Applicable FSD CoP Version", "Key Statutory Ordinance"],
+      "rows": [
+        ["Pre-1987 Composite / Domestic Buildings", "March 1994 Revision + Facilitation Measures", "Cap. 572 (Fire Safety (Buildings) Ordinance)"],
+        ["Prescribed Commercial Premises", "March 1994 Revision", "Cap. 502 (Fire Safety (Commercial Premises) Ordinance)"],
+        ["New Developments / Modern Submissions", "September 2022 Revision (13th Version)", "Buildings Ordinance (Cap. 123) / FSO (Cap. 95)"]
+      ]
+    },
+    "verbatim_quote": "The Codes of Practice (March 1994 revision) apply to the provision of or improvement on fire service installations and equipment as required under the Fire Safety (Commercial Premises) Ordinance, Cap. 502 and the Fire Safety (Buildings) Ordinance, Cap. 572.",
+    "source_url": "https://www.hkfsd.gov.hk/eng/fire_protection/notices/code.html"
+  },
+  {
+    "id": "CN-GB55037-2022-GENERAL",
+    "jurisdiction": "CN",
+    "code_name": "General Code for Fire Protection of Buildings (GB 55037-2022)",
+    "authority": "Ministry of Housing and Urban-Rural Development (MOHURD), PRC",
+    "clause_id": "Full-Text Mandatory Code (Effective 1 June 2023)",
+    "topic": "MOE",
+    "applicable_eras": ["POST_2011"],
+    "effective_year": 2023,
+    "status": "Current",
+    "summary": "Full-text mandatory national fire protection code in Mainland China superseding mandatory clauses previously embedded in GB 50016-2014 (2018 Edition).",
+    "pre_amendment": {
+      "version": "GB 50016-2014 (2018 Edition) Mandatory Clauses",
+      "requirement": "Mandatory fire safety requirements were distributed as bolded clauses across GB 50016 and multiple specialized system standards."
+    },
+    "post_amendment": {
+      "version": "GB 55037-2022 (Effective 1 June 2023)",
+      "requirement": "All clauses in GB 55037-2022 are strictly mandatory; conflicting provisions in prior engineering construction standards are superseded."
+    },
+    "table_data": {
+      "headers": ["Aspect", "Pre-2023 Framework (GB 50016)", "Current Framework (GB 55037-2022)"],
+      "rows": [
+        ["Legal Force", "Selective mandatory clauses", "100% full-text mandatory"],
+        ["Cross-Code Priority", "Subject to specialized codes", "Overrides conflicting clauses in prior standards"]
+      ]
+    },
+    "verbatim_quote": "GB 55037-2022 is a mandatory engineering construction code, and all provisions must be strictly enforced (Effective June 1, 2023).",
+    "source_url": "https://www.mohurd.gov.hk/"
+  },
+  {
+    "id": "INTL-UK-BS9999-2017",
+    "jurisdiction": "INTL",
+    "code_name": "BS 9999:2017 Fire Safety in the Design, Management and Use of Buildings",
+    "authority": "British Standards Institution (BSI), UK",
+    "clause_id": "Risk Profile & Management-Linked Design Approach",
+    "topic": "PBFC",
+    "applicable_eras": ["POST_2011", "1987_2011"],
+    "effective_year": 2017,
+    "status": "Current Reference Standard",
+    "summary": "Provides a risk-based framework linking occupancy characteristics, fire growth rate, and fire safety management levels to travel distances, exit widths, and fire resistance.",
+    "pre_amendment": {
+      "version": "BS 9999:2008 / BS 5588 Series",
+      "requirement": "Earlier BS 5588 series used prescriptive occupancy-specific parts; BS 9999:2008 introduced risk profiles."
+    },
+    "post_amendment": {
+      "version": "BS 9999:2017 (Read alongside UK Building Safety Act 2022)",
+      "requirement": "Refines risk profile matrices, smoke control guidance, and emphasizes ongoing Fire Safety Management competence."
+    },
+    "table_data": {
+      "headers": ["Risk Profile Element", "Description"],
+      "rows": [
+        ["Occupancy Characteristic (A/B/C)", "A: Awake & familiar; B: Awake & unfamiliar; C: Sleeping"],
+        ["Fire Growth Rate (1–4)", "1: Slow; 2: Medium; 3: Fast; 4: Ultra-fast"]
+      ]
+    },
+    "verbatim_quote": "BS 9999 gives recommendations and guidance on the provision of measures to control or mitigate the effects of fire, linking building design directly to ongoing fire safety management.",
+    "source_url": "https://knowledge.bsigroup.com/products/fire-safety-in-the-design-management-and-use-of-buildings-code-of-practice"
+  }
+]
