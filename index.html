@@ -19,10 +19,10 @@
   </header>
 
   <main class="container">
-    <!-- Guided Clarification Panel -->
+    <!-- Guided Clarification & Question Panel -->
     <section class="card" aria-labelledby="clarification-heading">
-      <h2 id="clarification-heading">1. Guided Clarification (Building &amp; Jurisdiction Context)</h2>
-      <p class="helper-text">Specify context before searching so the system applies the correct statutory version (including historical codes for older or redeveloped buildings).</p>
+      <h2 id="clarification-heading">1. Ask a Question &amp; Set Context</h2>
+      <p class="helper-text">Specify context so the system applies the correct statutory version (including historical codes for older or redeveloped buildings).</p>
       <div class="filter-grid">
         <div class="filter-group">
           <label for="jurisdiction">Jurisdiction</label>
@@ -55,29 +55,45 @@
       </div>
 
       <div class="search-bar">
-        <input type="text" id="queryInput" placeholder="Ask in plain English, e.g. 'smoke layer height for fire engineering approach' or 'pre-1987 composite building sprinkler'..." />
-        <button id="searchBtn" class="btn-primary">Search &amp; Analyze</button>
+        <input type="text" id="queryInput" placeholder="Ask in plain English, e.g. 'smoke layer height' or 'pre-1987 sprinkler'..." />
+        <button id="searchBtn" class="btn-primary">Ask AI Agent</button>
       </div>
       <div id="clarificationPrompt" class="clarification-box hidden"></div>
-    </section>
 
-    <!-- Optional BYOK AI Synthesis -->
-    <section class="card byok-card">
-      <details>
-        <summary><strong>Optional: Enable AI Natural Language Synthesis (BYOK — Browser Only)</strong></summary>
-        <p class="helper-text">For GitHub Pages security, no API key is stored on any server. You may optionally enter an OpenAI-compatible API key in your browser session to synthesize the retrieved verified clauses using a strict <em>Cite-or-Abstain</em> prompt.</p>
+      <!-- Optional BYOK AI Synthesis -->
+      <details class="byok-details">
+        <summary><strong>Optional: Enable Live LLM Synthesis (BYOK — Browser Only)</strong></summary>
+        <p class="helper-text">No API key is stored on any server. Enter an OpenAI-compatible API key in your browser session to enhance the Answer Summary using a strict <em>Cite-or-Abstain</em> prompt.</p>
         <div class="byok-grid">
           <input type="password" id="apiKeyInput" placeholder="OpenAI API Key (sk-...)" />
           <input type="text" id="apiBaseInput" value="https://api.openai.com/v1/chat/completions" placeholder="API Endpoint" />
           <input type="text" id="modelInput" value="gpt-4o-mini" placeholder="Model name" />
         </div>
       </details>
+    </section>
+
+    <!-- Loading / Thinking Indicator -->
+    <section id="loadingBanner" class="loading-banner hidden" aria-live="polite">
+      <div class="spinner"></div>
+      <div>
+        <strong>Thinking &amp; Retrieving Verified Codes...</strong>
+        <p class="loading-sub">Checking statutory versions, pre-/post-amendment diffs, and matching case studies.</p>
+      </div>
+    </section>
+
+    <!-- Top Answer Summary Card (Auto-scrolled to top with Ready alert & color highlight) -->
+    <section id="answerAnchor" class="answer-summary-card hidden" aria-live="polite">
+      <div class="answer-ready-bar">
+        <span class="ready-dot"></span>
+        <strong id="answerStatusText">Answer Ready — Verified Educational Summary</strong>
+      </div>
+      <div id="answerSummaryBody" class="answer-summary-body"></div>
       <div id="aiResponseBox" class="ai-box hidden"></div>
     </section>
 
     <!-- Statutory Results with Pre/Post Amendment Diff -->
     <section class="results-section">
-      <h2>2. Matched Statutory Clauses &amp; Amendment Comparison</h2>
+      <h2>2. Detailed Statutory Clauses &amp; Amendment Comparison</h2>
       <div id="codeResults" class="results-grid"></div>
     </section>
 

@@ -47,6 +47,41 @@ function renderTable(td) {
   return `<table class="data-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
 }
 
+function renderSummary(query, codes, cases) {
+  const card = document.getElementById('answerAnchor');
+  const body = document.getElementById('answerSummaryBody');
+  const statusText = document.getElementById('answerStatusText');
+
+  card.classList.remove('hidden', 'flash-highlight');
+  void card.offsetWidth; // restart animation
+  card.classList.add('flash-highlight');
+
+  const qLabel = query.trim() ? `"${query.trim()}"` : 'your selected filters';
+
+  if (!codes.length && !cases.length) {
+    statusText.textContent = 'Answer Ready — Cite-or-Abstain Notice';
+    body.innerHTML = `<p><strong>Quick Summary for ${qLabel}:</strong> No verified statutory clause or case study in the current database matched your exact query. Under our strict <em>Cite-or-Abstain</em> rule, the system does not fabricate answers. Please broaden your filters or consult official statutory codes.</p>`;
+  } else {
+    statusText.textContent = `Answer Ready — Found ${codes.length} Statutory Clause(s) & ${cases.length} Case(s)`;
+    const topCode = codes[0];
+    const codeBullets = codes.slice(0, 3).map(c =>
+      `<li><strong>[${c.jurisdiction}] ${c.code_name} (${c.effective_year}):</strong> ${c.summary} <em>(Pre-amendment: ${c.pre_amendment.version} &rarr; Current: ${c.post_amendment.version})</em></li>`
+    ).join('');
+    const caseBullets = cases.slice(0, 2).map(cs =>
+      `<li><strong>Case [${cs.jurisdiction}]:</strong> ${cs.title} — <em>Boundary:</em> ${cs.applicability_boundary}</li>`
+    ).join('');
+
+    body.innerHTML = `
+      <p><strong>Quick Summary for ${qLabel}:</strong> ${topCode ? topCode.summary : 'See matched case studies below.'}</p>
+      <ul>${codeBullets}${caseBullets}</ul>
+      <p style="margin:10px 0 0; font-size:0.84rem; color:#065f46;"><strong>Reminder:</strong> Educational preliminary retrieval only — scroll down for full Pre-/Post-Amendment comparison tables, verbatim quotes, and clickable official URLs.</p>
+    `;
+  }
+
+  // Smoothly scroll the Answer Summary card to the top of the viewport
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function renderResults(codes, cases) {
   const codeEl = document.getElementById('codeResults');
   const caseEl = document.getElementById('caseResults');
@@ -118,7 +153,7 @@ async function runOptionalAI(query, matchedCodes, matchedCases) {
   const model = document.getElementById('modelInput').value.trim();
 
   box.classList.remove('hidden');
-  box.textContent = 'Synthesizing verified clauses with Cite-or-Abstain guardrails...';
+  box.textContent = 'Synthesizing verified clauses with live LLM (Cite-or-Abstain mode)...';
 
   const systemPrompt = `You are an educational Fire Safety Law Preliminary Retrieval Aid.
 STRICT RULES:
@@ -149,14 +184,25 @@ STRICT RULES:
   }
 }
 
-function handleSearch() {
+async function handleSearch() {
   const query = document.getElementById('queryInput').value;
   const jurisdiction = document.getElementById('jurisdiction').value;
   const era = document.getElementById('era').value;
   const topic = document.getElementById('topic').value;
   const tokens = tokenize(query);
 
+  const loadingBanner = document.getElementById('loadingBanner');
+  const answerCard = document.getElementById('answerAnchor');
+
+  // Show Loading / Thinking state
+  answerCard.classList.add('hidden');
+  loadingBanner.classList.remove('hidden');
+  loadingBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
   checkClarification(query, jurisdiction, era);
+
+  // Brief intentional delay so the Thinking indicator is clearly visible on fast local retrieval
+  await new Promise(resolve => setTimeout(resolve, 550));
 
   const filteredCodes = CODES.filter(c => {
     if (jurisdiction !== 'ALL' && c.jurisdiction !== jurisdiction) return false;
@@ -171,8 +217,10 @@ function handleSearch() {
     return scoreItem(cs, tokens) > 0;
   }).sort((a, b) => scoreItem(b, tokens) - scoreItem(a, tokens));
 
+  loadingBanner.classList.add('hidden');
   renderResults(filteredCodes, filteredCases);
-  runOptionalAI(query, filteredCodes, filteredCases);
+  renderSummary(query, filteredCodes, filteredCases);
+  await runOptionalAI(query, filteredCodes, filteredCases);
 }
 
 document.getElementById('searchBtn').addEventListener('click', handleSearch);
